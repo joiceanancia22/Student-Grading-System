@@ -1,0 +1,8 @@
+raj,raj@ssn.edu.in,cse,python,Raj@1234
+Anne,anne@ssn.edu.in,cse,coa,Anne@1234
+Shakthi,shakthi@ssn.edu.in,cse,DPSD,Shakthi@1234
+jack,jack@ssn.edu.in,cse,C,Jack@1234
+raji,raji@ssn.edu.in,cse,java,Raji@1234
+Ani,ani@ssn.edu.in,cse,os,Ani@1234
+sree,sree@ssn.edu.in,cse,os,Sree@1234
+spin,spin@ssn.edu.in,cse,os,Spin@1234

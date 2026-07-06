@@ -1,0 +1,113 @@
+package com.sgs.studentgradingsystem.model;
+
+import java.util.HashMap;
+
+public class Student extends User {
+    private String department;
+    private int joiningYear;
+    private String dob;
+    private String gender;
+    private HashMap<String, String> grades = new HashMap<>();
+    private HashMap<String, RevaluationRequest> revaluationRequests = new HashMap<>();
+
+    public Student(String name, String email, String department, int joiningYear, String dob, String gender, String password) {
+        super(name, email, password);
+        this.department = department;
+        this.joiningYear = joiningYear;
+        this.dob = dob;
+        this.gender = gender;
+    }
+
+    @Override
+    public void displayDashboard() {
+        System.out.println("===== STUDENT DASHBOARD =====");
+        System.out.println("1. View Profile");
+        System.out.println("2. View Grades");
+        System.out.println("3. Apply for Revaluation");
+        System.out.println("4. Exit");
+    }
+
+    public void addGrade(String course, String grade) {
+        grades.put(course, grade);
+    }
+
+    public HashMap<String, String> getGrades() {
+        return grades;
+    }
+
+    public HashMap<String, RevaluationRequest> getRevaluationRequests() {
+        return revaluationRequests;
+    }
+
+    public void applyForRevaluation(String course, String facultyName, int currentGrade) {
+        if (grades.containsKey(course) && grades.get(course).equalsIgnoreCase("U")) {
+            RevaluationRequest request = new RevaluationRequest(getName(), course, facultyName, currentGrade);
+            revaluationRequests.put(course, request);
+            System.out.println("Revaluation request submitted for course: " + course);
+        } else {
+            System.out.println("Revaluation can only be applied for courses with a 'U' grade.");
+        }
+    }
+
+    private int getGradePoint(String grade) {
+        switch (grade) {
+            case "O": return 10;
+            case "A+": return 9;
+            case "A": return 8;
+            case "B+": return 7;
+            case "B": return 6;
+            case "C": return 5;
+            case "U": return 0;
+            default: return -1; 
+        }
+    }
+
+    public void updateGrade(String course, int newGrade) {
+        if (revaluationRequests.containsKey(course)) {
+            grades.put(course, String.valueOf(newGrade));
+            RevaluationRequest request = revaluationRequests.get(course);
+            request.setNewGrade(newGrade);
+            System.out.println("Grade updated to: " + newGrade + " for course: " + course);
+        } else {
+            System.out.println("No revaluation request found for course: " + course);
+        }
+    }
+
+    public void markRevaluationReviewed(String course) {
+        if (revaluationRequests.containsKey(course)) {
+            RevaluationRequest request = revaluationRequests.get(course);
+            request.setNewGrade(request.getNewGrade());
+            System.out.println("Revaluation request for " + course + " marked as reviewed.");
+        } else {
+            System.out.println("No revaluation request found for course: " + course);
+        }
+    }
+
+    public void approveRevaluation(String course) {
+        RevaluationRequest request = revaluationRequests.get(course);
+        if (request != null) {
+            request.setNewGrade(request.getNewGrade());
+            System.out.println("Revaluation approved for " + course);
+        } else {
+            System.out.println("No revaluation request found for " + course);
+        }
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String toFileFormat() {
+        return name + "," + email + "," + department + "," + joiningYear + "," + dob + "," + gender + "," + password;
+    }
+
+    @Override
+    public String toString() {
+        return "Student Name: " + getName() +
+               ", Email: " + getEmail() +
+               ", Department: " + department +
+               ", Joining Year: " + joiningYear +
+               ", DOB: " + dob +
+               ", Gender: " + gender;
+    }
+}

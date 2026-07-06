@@ -1,0 +1,5 @@
+moogss,moogss@ssn.edu.in,cse,2023,30-09-2005,f,Moogss@1234
+anjana,anjana@ssn.edu.in,cse,2023,27-08-2005,f,Anjana@1234
+dileep,dileep@ssn.edu.in,it,2023,22-12-2004,m,Dileep#1234
+Nandy,nandy@ssn.edu.in,cse,2023,04-11-2005,f,Nandy@1234
+joice,joice@ssn.edu.in,cse,2023,22-12-2005,f,Joice@1234

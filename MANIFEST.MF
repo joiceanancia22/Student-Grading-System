@@ -1,0 +1,31 @@
+
+package com.sgs.studentgradingsystem.model;
+
+public class Admin extends User {
+    private static final String ADMIN_EMAIL = "admin@ssn.edu.in";
+    private static final String ADMIN_PASSWORD = "Admin@1234";
+
+    public Admin() {
+        super("Admin", ADMIN_EMAIL, ADMIN_PASSWORD);
+    }
+
+    @Override
+    public void displayDashboard() {
+        System.out.println("===== ADMIN DASHBOARD =====");
+        System.out.println("1. Add Faculty");
+        System.out.println("2. Delete Faculty");
+        System.out.println("3. Add Student");
+        System.out.println("4. Delete Student");
+        System.out.println("6. View All Students");
+        System.out.println("7. View All Faculty");
+        System.out.println("8. Exit Admin Dashboard");
+    }
+
+    public boolean isValidUsername(String username) {
+        return ADMIN_EMAIL.equalsIgnoreCase(username);
+    }
+
+    public boolean isValidPassword(String password) {
+        return ADMIN_PASSWORD.equals(password);
+    }
+}

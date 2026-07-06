@@ -1,0 +1,84 @@
+package com.sgs.studentgradingsystem.utils;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.Scanner;
+
+public class InputValidator {
+    public static String validateStringInput(Scanner sc, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String input = sc.nextLine();
+            if (input.matches("[a-zA-Z ]+")) {
+                return input;
+            } else {
+                System.out.println("Invalid input. Please enter only letters and spaces.");
+            }
+        }
+    }
+
+    public static int validateIntegerInput(Scanner sc, String prompt, int min, int max) {
+        while (true) {
+            System.out.print(prompt);
+            if (sc.hasNextInt()) {
+                int input = sc.nextInt();
+                sc.nextLine(); 
+                if (input >= min && input <= max) {
+                    return input;
+                } else {
+                    System.out.println("Invalid input. Please enter a number between " + min + " and " + max + ".");
+                }
+            } else {
+                System.out.println("Invalid input. Please enter a valid number.");
+                sc.next(); 
+            }
+        }
+    }
+    public static String validateEmailInput(Scanner sc, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String input = sc.nextLine();
+            if (input.matches("^[\\w.%+-]+@ssn\\.edu\\.in$")) {
+                return input;
+            } else {
+                System.out.println("Invalid input. Please enter a valid SSN email address (ending with @ssn.edu.in).");
+            }
+        }
+    }
+    public static String validatePasswordInput(Scanner sc, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String input = sc.nextLine();
+            if (input.length() >= 8 &&
+                input.matches(".*[A-Z].*") &&
+                input.matches(".*[a-z].*") &&
+                input.matches(".*[!@#$%^&*(),.?\":{}|<>].*")) {
+                return input;
+            } else {
+                System.out.println("Invalid input. Password must be at least 8 characters long, contain at least one uppercase letter, one lowercase letter, and one special character.");
+            }
+        }
+    }
+    public static String validateDOBInput(Scanner sc, String prompt) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        while (true) {
+            System.out.print(prompt);
+            String input = sc.nextLine();
+            if (isValidDOB(input, formatter)) {
+                return input;
+            } else {
+                System.out.println("Invalid input. Please enter a valid date of birth in the format dd-MM-yyyy and ensure it's in the past.");
+            }
+        }
+    }
+
+    private static boolean isValidDOB(String dob, DateTimeFormatter formatter) {
+        try {
+            LocalDate date = LocalDate.parse(dob, formatter);
+            return date.isBefore(LocalDate.now()); 
+        } catch (DateTimeParseException e) {
+            return false; 
+        }
+    }
+}
